@@ -289,10 +289,26 @@ Ein automatischer Backup-Import ist aktuell nicht enthalten.
 
 ---
 
-## 💙 Entwicklung & Hosting
 
-**Entwickler:** Dennis Diez
+## 👨‍💻 Entwickler & Projektinformationen
+
+**Entwickler:** Dennis Diez  
+**Projekt:** All-in-One Premium Ticket Bot  
+**Version:** 3.5.0  
+**Projektart:** Privates Entwicklerprojekt  
+**Entwicklungsjahr:** 2026  
+
+Der All-in-One Premium Ticket Bot wurde eigenständig
+von Dennis Diez entwickelt und ist ein unabhängiges
+privates Softwareprojekt.
+
+Das Projekt steht in keiner Verbindung zu einem
+Hosting-Unternehmen.
 
 ---
 
-© 2026 – All-in-One Premium Ticket Bot
+## 💎 Developed by Dennis Diez
+
+Made with ❤️ and passion for Discord Development.
+
+© 2026 Dennis Diez – All rights reserved.
