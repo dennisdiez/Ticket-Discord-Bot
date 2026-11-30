@@ -1,314 +1,67 @@
+# Premium Ticket Bot V3
+Node.js 22.12+ empfohlen. `.env.example` als `.env` kopieren, Token und IDs setzen. Message Content Intent im Developer Portal aktivieren. Bot benötigt View Channel, Send Messages, Read Message History, Manage Channels, Manage Roles (für Overwrites), Attach Files, Embed Links. `npm install`, `npm start`. Slash-Befehle `/ticketpanel`, `/ticketlanguage`. Alte Panels nach Sprachwechsel neu veröffentlichen. Feedback-Kanal optional, sonst Log-Kanal. Ticket-Ersteller kann Schließung bestätigen/ablehnen oder selbst schließen. Bei blockierter DM wird das Transkript im Ticket gepostet. Feedback einmal pro Abschluss, Kommentar optional. JSON-Dateien tickets.json, feedback.json, settings.json sichern. Bestehende tickets.json kann übernommen werden. Administratoren umgehen Discord-Kanalrechte. Syntax geprüft, kein Live-Test. HTML enthält Nachrichten und Anhang-URLs, keine eingebetteten Dateien. Log-Kanal privat halten.
 
-# 🎫 All-in-One Premium Ticket Bot
-
-![Version](https://img.shields.io/badge/Version-3.5.0-blue)
-![Node.js](https://img.shields.io/badge/Node.js-22-green)
-![Discord.js](https://img.shields.io/badge/Discord.js-v14-blue)
-![Languages](https://img.shields.io/badge/Language-DE%20%7C%20EN-orange)
-
-## 📖 Über den Bot
-
-Der All-in-One Premium Ticket Bot ist ein modernes und umfangreiches Ticket- und Support-System für Discord.
-
-Durch automatische Ticket-Übernahmen, individuelle Rollenberechtigungen, ein integriertes Feedback-System und moderne Discord Components V2 bietet der Bot eine professionelle Verwaltung für Communitys, Support-Teams und Tester.
-
-Die gesamte Verwaltung erfolgt direkt über Discord. Ein externes Web-Dashboard wird nicht benötigt.
-
----
-
-## 🚀 Funktionen
-
-### 🎫 Ticket-System
-
-- Modernes Components-V2-Design
-- Individuelle Ticket-Kategorien
-- Ticket-Erstellung per Dropdown-Menü
-- Automatische Ticket-Nummerierung
-- Manuelles Claim-System
-- Automatischer Claim beim Schreiben
-- Unclaim-System
-- Ticket-Weiterleitung
-- Ticket-Umbenennung
-- Individuelles Ticket-Limit
-- Ticket-Prioritäten
-- Ticket erneut öffnen
-- Ticket löschen
-- Dauerhafte Datenspeicherung
-
-### 🔐 Berechtigungssystem
-
-- Individuelle Tester-Rollen
-- Individuelle Sonderrollen
-- Automatische Verwaltung der Schreibrechte
-- Ticket-Ersteller darf schreiben
-- Zuständiger Tester darf schreiben
-- Berechtigte Sonderrollen dürfen schreiben
-- Andere Tester besitzen nach dem Claim nur Leserechte
-- Schutz vor mehrfacher Ticket-Übernahme
-
-### 🔒 Schließungssystem
-
-- Schließungsanfrage durch Tester
-- Ticket-Ersteller kann die Anfrage annehmen
-- Ticket-Ersteller kann die Anfrage ablehnen
-- Sofortige Schließung durch die Verwaltung
-- Automatische Schließung bei Inaktivität
-- Warnung vor automatischer Schließung
-- Individuell einstellbare Inaktivitätszeit
-
-### ⭐ Feedback-System
-
-- Bewertung mit 1 bis 5 Sternen
-- Optionaler Feedback-Kommentar
-- Feedback-Anfrage nach Ticket-Schließung
-- Separater Feedback-Kanal
-- Bewertung des zuständigen Testers
-- Durchschnittliche Sternebewertung
-- Schutz vor mehrfacher Bewertung
-
-### 📄 HTML-Transkript
-
-- Automatische HTML-Transkripte
-- Versand per Privatnachricht an den Ticket-Ersteller
-- Speicherung im Ticket-Log-Kanal
-- Gesprächsverlauf
-- Benutzerinformationen
-- Zeitstempel
-- Links zu Anhängen
-- Alternative Bereitstellung bei deaktivierten Privatnachrichten
-
-### 👨‍💻 Tester-Management
-
-- Automatische Ticket-Übernahme
-- Ticket-Weiterleitung an andere Tester
-- Freiwilliges Dienstsystem
-- Dienst anmelden und abmelden
-- Interne Teamnotizen
-- Individuelle Tester-Berechtigungen
-- Ticket-Statistiken
-- Übersicht offener Tickets
-
-### 🛡️ Sicherheit
+## V3
+- `/tickettransfer tester:@User` überträgt Claim und Schreibrechte an einen Tester.
+- `/ticketrename name:bug-test` ändert den Kanalnamen.
+- `/ticketlimit amount:2` legt offene Tickets pro Nutzer fest (1–20).
+- `/ticketautoclose hours:72` schließt nach Inaktivität inklusive Transkript und Feedback; 0 deaktiviert. Prüfung jede Minute. Bei Änderung beginnt die Frist neu. Alte Tickets ohne Zeitstempel erhalten beim ersten Scan eine neue Frist.
+- `/ticketblacklist action:add user:@User reason:...` sperrt neue Tickets; remove entsperrt, check prüft. Bestehende Tickets bleiben offen.
+- Transfer und Rename: zuständiger Tester oder Sonderrolle. Einstellungen: Sonderrolle, Administrator oder Manage Server.
+- V2-Daten und .env behalten; neue Standardwerte: 1 offenes Ticket, 72 Stunden. Einstellungen per Slash-Befehl überschreiben .env.
+- Auto-Close erfolgt ohne Bestätigung; manuelle Schließungsanfragen bleiben unverändert.
 
-- Ticket-Blacklist
-- Benutzer vom Ticketsystem ausschließen
-- Individueller Sperrgrund
-- Benutzer entsperren
-- Blacklist-Status überprüfen
-- Ticket-Limit gegen Ticket-Spam
-- Berechtigungsprüfung
-- JSON-Datensicherung
+## V3.5 All-in-One (ohne Web-Dashboard)
+Alle bisherigen V3-Befehle bleiben erhalten. Eine Instanz verwaltet einen Discord-Server (GUILD_ID). Node.js 22 empfohlen. .env.example nach .env kopieren, Token und IDs eintragen, npm install und npm start. Message Content Intent aktivieren. Bot braucht Kanalverwaltung, Nachrichten lesen/senden, Verlauf, Anhänge und Berechtigungsverwaltung. Log- und Feedback-Kanäle müssen privat sein, auch bei Konfiguration über .env.
 
-### 📊 Control Center
+- /ticketcenter: private aktuelle Übersicht mit Navigationsbuttons und Befehlsverweisen
+- /ticketsetup: Rollen hinzufügen, Kategorie und private Log-/Feedback-Kanäle setzen
+- /ticketcategories: bis zu 25 Kategorien, durch Komma getrennt; Panel anschließend neu veröffentlichen
+- /ticketstats: aktuelle Statistik; erste Übernahme statt tatsächlicher Antwortzeit
+- /ticketduty: freiwilliger Dienststatus (keine Claim-Sperre)
+- /ticketnote und /ticketnotes: private Notizen für zuständigen Tester und Verwaltung
+- /ticketpriority: Priorität im Ticket-Panel
+- /ticketlist: offene eigene Tickets bzw. alle für Verwaltung
+- /ticketforceclose: sofortige Schließung durch Verwaltung
+- /ticketbackup: privater JSON-Export der Daten, ohne Token und HTML-Dateien
+- Auto-Close: bei mindestens zwei Stunden Frist etwa eine Stunde vorher Warnung
 
-- Zentrales Discord-Verwaltungspanel
-- Übersicht offener Tickets
-- Übersicht übernommener Tickets
-- Ticket-Statistiken
-- Feedback-Auswertung
-- Tester-Verwaltung
-- Ticket-Einstellungen
-- Blacklist-Verwaltung
-- Navigation über Buttons und Befehle
+Bestehende JSON-Dateien aus V3 übernehmen. Zusätzliche Dateien werden automatisch erstellt. Statistik für abgeschlossene Tickets beginnt mit diesem Update. Rollenänderungen gelten bei der nächsten Aktualisierung eines Tickets; bestehende Panels nach Sprach-/Kategorieänderung neu veröffentlichen. Kein Live-Test; nur JavaScript-Syntaxprüfung. Kein Webserver, keine MySQL-Abhängigkeit, kein automatischer Backup-Import. Discord-Administratoren umgehen Kanalrechte. Daten und Transkripte vertraulich behandeln.
 
-### 🌍 Sprachsystem
+## V4.0 – Developed by Dennis Diez (privates Projekt)
 
-Der Bot unterstützt folgende Sprachen:
+Neue Befehle: `/ticketadd`, `/ticketremove`, `/ticketping`, `/ticketmove`, `/ticketescalate`, `/tickethistory`, `/ticketcooldown`, `/ticketclaimlimit`, `/ticketmaintenance`, `/tickethours`, `/ticketform`, `/ticketcategoryrole`, `/ticketpanelstyle`.
+Supportzeiten gelten täglich in Europe/Berlin. Gleiche Start- und Endstunde = rund um die Uhr. Formulare unterstützen eine Frage je Kategorie. Kategorie-Rollen werden bei der nächsten Berechtigungsaktualisierung wirksam. Ticket-Panels können mehrfach veröffentlicht werden, teilen aber die globale Konfiguration. Teilnehmer erhalten Schreibzugriff als ausdrückliche Ausnahme. Cooldown wird im Arbeitsspeicher gehalten. Tägliche lokale Backups im Ordner backups; Zugriff auf den Ordner beschränken. Audit-Logs erfassen neue V4-Befehle, nicht sämtliche bisherigen Aktionen. Kein Web-Dashboard. Kein Live-Test durchgeführt.
 
-- 🇩🇪 Deutsch
-- 🇬🇧 Englisch
+## V4.0.1
+Startup fix: clientReady, GUILD_ID validation, explicit guild fetch and error handling. TOKEN or DISCORD_TOKEN supported.
 
-Die Sprache kann direkt über einen Slash-Befehl geändert werden.
+## V4.1 Setup Center
+`/ticketcenter` öffnet das private Menü (Server verwalten erforderlich). Rollen, Kanäle, Panel, Limits, Sprache, Kategorien, Formulare, Blacklist und Wartung sind dort konfigurierbar. Kategorie-Rollen und Blacklist verwenden IDs. Änderungen an bestehenden Tickets greifen bei der nächsten Aktualisierung; alte öffentliche Panels neu veröffentlichen.
 
----
 
-## 📋 Slash-Befehle
+## V4.1.2
+Konkrete Fehlermeldungen bei falschen Kanaltypen und oeffentlichen Log-/Feedback-Kanaelen. Datenschutzpruefung bleibt aktiv.
 
-| Befehl | Beschreibung |
-| --- | --- |
-| /ticketpanel | Ticket-Panel erstellen |
-| /ticketcenter | Verwaltungspanel öffnen |
-| /ticketsetup | Rollen und Kanäle konfigurieren |
-| /ticketcategories | Ticket-Kategorien einstellen |
-| /tickettransfer | Ticket weiterleiten |
-| /ticketrename | Ticket umbenennen |
-| /ticketlimit | Ticket-Limit einstellen |
-| /ticketautoclose | Auto-Close konfigurieren |
-| /ticketblacklist | Blacklist verwalten |
-| /ticketlanguage | Bot-Sprache ändern |
-| /ticketstats | Ticket-Statistiken anzeigen |
-| /ticketduty | Tester-Dienst verwalten |
-| /ticketnote | Interne Notiz hinzufügen |
-| /ticketnotes | Interne Notizen anzeigen |
-| /ticketpriority | Ticket-Priorität ändern |
-| /ticketbackup | JSON-Datensicherung erstellen |
-| /ticketforceclose | Ticket sofort schließen |
-| /ticketlist | Offene Tickets anzeigen |
 
----
+## V4.1.3
+Feedback channel may be public; transcript logs remain private. Ratings use Components V2, optional public comments and anonymous author by default.
 
-## ⚙️ Voraussetzungen
 
-- Node.js 22.12 oder neuer
-- Discord-Bot-Token
-- Discord-Server
-- Entsprechende Bot-Berechtigungen
-- Aktivierter Message Content Intent
+## V4.1.9
+Manual self-claim for server owners and administrators; specific claim errors.
 
-Es wird kein Webserver und keine MySQL-Datenbank benötigt.
+## V4.1.9
+Support role notification on ticket creation; clearer role labels. Existing settings keys unchanged.
 
----
 
-## 📦 Installation
+V4.1.9: Closed tickets are deleted after five seconds when both private log and DM delivery succeed. Otherwise the closed channel is retained for safety.
 
-1. ZIP-Datei herunterladen und entpacken.
-2. Die Datei .env.example in .env umbenennen.
-3. Bot-Token und Discord-IDs eintragen.
-4. Abhängigkeiten installieren:
+V4.1.9: Close request confirmation and rejection buttons; staff can resend pending requests.
 
-    npm install
 
-5. Bot starten:
+V4.1.10: Fix: Schließen hing nach der Bestätigung (Kanal-Thema/Rechte-Updates konnten am Discord-Ratelimit blockieren und hielten die Sperre). Thema wird nur noch bei Änderung und ohne Warten gesetzt, Löschung läuft per Timer, Wiederherstellung alle 30 s ohne Geister-Tickets. Kein Live-Test.
 
-    npm start
+V4.1.11: Log-Nachricht als Embed mit Ticket-ID, Kategorie, Ersteller, Zuständigem, Schließer und Zeitpunkt.
 
-6. Ticket-System über /ticketsetup konfigurieren.
-7. Ticket-Panel mit /ticketpanel veröffentlichen.
-
----
-
-## 🔧 Konfiguration
-
-Folgende Einstellungen stehen in der .env zur Verfügung:
-
-    TOKEN=DEIN_BOT_TOKEN
-    GUILD_ID=DEINE_SERVER_ID
-    CATEGORY_ID=DEINE_KATEGORIE_ID
-
-    TESTER_ROLE_IDS=
-    SPECIAL_ROLE_IDS=
-
-    LOG_CHANNEL_ID=
-    FEEDBACK_CHANNEL_ID=
-
-    LANGUAGE=de
-    TICKET_LIMIT=1
-    AUTO_CLOSE_HOURS=72
-
-Mehrere Rollen-IDs können durch Kommas getrennt werden.
-
-AUTO_CLOSE_HOURS=0 deaktiviert die automatische Schließung.
-
----
-
-## 🔑 Bot-Berechtigungen
-
-Der Bot benötigt folgende Discord-Berechtigungen:
-
-- Kanäle ansehen
-- Kanäle verwalten
-- Rollen verwalten
-- Nachrichten senden
-- Nachrichtenverlauf anzeigen
-- Dateien anhängen
-- Links einbetten
-
-Zusätzlich muss der Message Content Intent im Discord Developer Portal aktiviert werden.
-
-Discord-Administratoren können die normalen Kanalberechtigungen umgehen.
-
----
-
-## 💾 Datenspeicherung
-
-Der Bot speichert seine Daten lokal in JSON-Dateien.
-
-Gespeichert werden unter anderem:
-
-- Tickets
-- Ticket-Einstellungen
-- Blacklist-Einträge
-- Feedback
-- Tester-Daten
-- Statistiken
-- Interne Notizen
-
-Über /ticketbackup können die JSON-Daten exportiert werden.
-
-Ein automatischer Backup-Import ist aktuell nicht enthalten.
-
----
-
-## 🔄 Changelog
-
-### Version 3.5.0
-
-- Discord Control Center
-- Tester-Dienstsystem
-- Interne Teamnotizen
-- Ticket-Prioritäten
-- Individuelle Ticket-Kategorien
-- Erweiterte Statistiken
-- JSON-Backup-Export
-- Auto-Close-Warnungen
-
-### Version 3.0.0
-
-- Ticket-Weiterleitung
-- Ticket-Limit
-- Ticket-Blacklist
-- Auto-Close
-- Ticket-Umbenennung
-
-### Version 2.0.0
-
-- Deutsch und Englisch
-- Schließungsanfragen
-- Feedback-System
-- HTML-Transkripte per DM
-
-### Version 1.0.0
-
-- Ticket-System
-- Claim-System
-- Automatischer Claim
-- Individuelle Schreibrechte
-- Discord Components V2
-
----
-
-## 📌 Wichtige Hinweise
-
-- Eine Bot-Instanz verwaltet aktuell einen Discord-Server.
-- Das Dienstsystem ist freiwillig.
-- Nach Sprach- oder Kategorieänderungen müssen bestehende Ticket-Panels neu veröffentlicht werden.
-- Log- und Feedback-Kanäle müssen vertraulich behandelt werden.
-- HTML-Transkripte enthalten Links zu Anhängen, keine eingebetteten Anhangsdateien.
-- Der Bot wurde auf JavaScript-Syntaxfehler geprüft.
-- Ein vollständiger Live-Test auf Discord steht noch aus.
-
----
-
-
-## 👨‍💻 Entwickler & Projektinformationen
-
-**Entwickler:** Dennis Diez  
-**Projekt:** All-in-One Premium Ticket Bot  
-**Version:** 3.5.0  
-**Projektart:** Privates Entwicklerprojekt  
-**Entwicklungsjahr:** 2026  
-
-Der All-in-One Premium Ticket Bot wurde eigenständig
-von Dennis Diez entwickelt und ist ein unabhängiges
-privates Softwareprojekt.
-
-Das Projekt steht in keiner Verbindung zu einem
-Hosting-Unternehmen.
-
----
-
-## 💎 Developed by Dennis Diez
-
-Made with ❤️ and passion for Discord Development.
-
-© 2026 Dennis Diez – All rights reserved.
+V4.1.12: Status-Log im privaten Log-Kanal bei Start, Neustart, Stopp (SIGINT/SIGTERM), Absturz und unsauberem Ende. Zustand in runtime.json. Neustart = Start innerhalb von 5 Minuten nach einem sauberen Stopp.
