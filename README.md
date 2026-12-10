@@ -10,7 +10,6 @@
 ![Downloads](https://img.shields.io/github/downloads/dennisdiez/Ticket-Discord-Bot/total?style=for-the-badge)
 ![Language](https://img.shields.io/badge/Language-DE%20%7C%20EN-orange?style=for-the-badge)
 ![Developer](https://img.shields.io/badge/Developer-Dennis%20Diez-red?style=for-the-badge)
-[![Uptime](https://hafenbothosting.de/badge.php?b=108-62776e38318a&t=uptime&d=30)](https://hafenbothosting.de) [![Status](https://hafenbothosting.de/badge.php?b=108-62776e38318a&t=status)](https://hafenbothosting.de)
 
 **Modern • Benutzerfreundlich • Individuell • Ohne Web-Dashboard**
 
